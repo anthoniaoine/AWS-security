@@ -1,0 +1,13 @@
+Users (IAM Users with MFA)
+        |
+        v
+     AWS Region
+        |
+   Security Group
+        |
+   +-------------+
+   |             |
+   v             v
+EC2 Instance    S3 Bucket
+SSH restricted  Private backups
+to trusted IPs

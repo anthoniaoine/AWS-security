@@ -5,7 +5,6 @@ Security is a critical part of managing cloud infrastructure. In this scenario, 
 
 This document identifies the risks and proposes a more secure AWS architecture.
 
----
 
 ## Risks in the Current Setup
 
@@ -21,7 +20,6 @@ Backups stored in Amazon S3 without proper access controls may become publicly a
 ### 4. Shared Login Credentials
 Using one login for the entire team removes accountability and increases security risks.
 
----
 
 ## Recommended Security Improvements
 
@@ -31,7 +29,6 @@ Each employee should have their own IAM user account. Permissions should follow 
 ### IAM Roles
 IAM roles should be used by services such as EC2 to access other AWS services like S3. Roles eliminate the need to store access keys directly on servers.
 
----
 
 ## Security Groups
 Security Groups act as virtual firewalls for EC2 instances.
@@ -44,7 +41,6 @@ Recommended rules:
 
 This reduces the system’s attack surface.
 
----
 
 ## Secure SSH Access
 SSH access should follow best practices:
@@ -54,7 +50,6 @@ SSH access should follow best practices:
 - Use **Multi-Factor Authentication (MFA)** for IAM users
 - Consider using a **bastion host or VPN** for administrative access
 
----
 
 ## Controlling Access to S3
 To protect backups stored in S3:
@@ -66,10 +61,7 @@ To protect backups stored in S3:
 
 Only authorized services or users should be allowed to access the bucket.
 
----
 
-
----
 
 ## Conclusion
 The company’s current architecture exposes it to multiple security risks including misuse of the root account, unrestricted SSH access, unsecured backups, and shared credentials. By implementing IAM users and roles, properly configuring Security Groups, securing SSH access, and controlling S3 permissions, the organization can significantly strengthen its AWS security posture.
